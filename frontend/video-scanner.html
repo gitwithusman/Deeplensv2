@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video frames · DeepLens</title>
+<meta name="description" content="Experimental video frame analysis"><meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/assets/logos/logo.svg">
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/animations.css"><link rel="stylesheet" href="/css/responsive.css"><link rel="stylesheet" href="/css/theme-light.css"><link rel="stylesheet" href="/css/3d.css"><link rel="stylesheet" href="/css/brand.css"><script src="/js/transition.js"></script>
+</head>
+<body data-page="video-scanner">
+<header id="site-header"></header>
+<main id="main">
+<div class="container-xl"><div class="page-head"><span class="eyebrow">Video frames · experimental</span><h1>Video frame analysis</h1><p>Applies the image model to frames sampled from a video (MP4, AVI, MOV). Experimental: the model is trained on still images.</p></div></div>
+<div class="container-xl pb-4"><div id="model-warn"></div><div id="err"></div><div class="row g-4"><div class="col-lg-7"><div class="dropzone" id="dz" tabindex="0" role="button" aria-label="Choose or drop a video"><input type="file" id="file-input" accept=".mp4,.avi,.mov" tabindex="-1" aria-label="Video file"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div><b>Drag and drop a video here</b><small>MP4, AVI, MOV · up to 100 MB · 120 s</small></div>
+<div class="card-dl static mt-3"><h3 style="margin-top:0">Frame sampling</h3><label class="form-label" for="every">One frame every N seconds</label><div class="range-row"><input type="range" id="every" min="0.25" max="5" step="0.25" value="1"><output id="every-v">1 s</output></div><label class="form-label mt-2" for="maxf">Maximum frames</label><div class="range-row"><input type="range" id="maxf" min="5" max="60" value="30"><output id="maxf-v">30</output></div></div>
+<div id="work" class="d-none mt-3"><div class="row g-3"><div class="col-md-6"><div class="preview-box" id="preview"></div></div><div class="col-md-6"><div class="meta-grid" id="info"></div><button class="btn-dl mt-3 w-100" id="analyze" disabled>Analyse video</button></div></div></div></div>
+<div class="col-lg-5"><div class="card-dl static"><h3 style="margin-top:0">Progress</h3><div id="stages-box" class="d-none mb-2"><div class="progress-dl"><div id="bar"></div></div><div class="small muted mt-1" id="prog-text"></div></div><ul class="stages" id="stages"><li>Upload and validate</li><li>Read metadata</li><li>Extract frames</li><li>Score each frame</li><li>Aggregate (mean FAKE probability)</li></ul></div></div></div><div id="result" class="mt-4"></div></div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><div class="notice warn" style="margin:1rem">DeepLens needs JavaScript for navigation, charts and the detector.</div></noscript>
+<script src="/vendor/bootstrap.bundle.min.js"></script><script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/charts.js"></script>
+<script src="/js/video-scanner.js"></script>
+<script src="/js/background.js"></script><script src="/js/ui3d.js"></script>
+</body>
+</html>

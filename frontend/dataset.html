@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset Overview · DeepLens</title>
+<meta name="description" content="DeepLens dataset overview"><meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/assets/logos/logo.svg">
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/animations.css"><link rel="stylesheet" href="/css/responsive.css"><link rel="stylesheet" href="/css/theme-light.css"><link rel="stylesheet" href="/css/3d.css"><link rel="stylesheet" href="/css/brand.css"><script src="/js/transition.js"></script>
+</head>
+<body data-page="dataset">
+<header id="site-header"></header>
+<main id="main">
+<div class="container-xl"><div class="page-head"><span class="eyebrow">Dataset Overview</span><h1>Dataset overview</h1><p>Every value is read from the files actually on disk. Empty folders are never reported as a dataset.</p></div></div><div class="container-xl pb-4"><div class="d-flex gap-2 flex-wrap mb-3"><button class="btn-dl btn-sm2" id="quick-btn">Rescan</button><button class="btn-ghost btn-sm2" id="deep-btn">Deep scan (re-open every file)</button></div>
+<div id="state"></div><div class="row g-3" id="cells"></div><p class="muted small mt-2" id="prep"></p>
+<div class="row g-3 mt-1"><div class="col-lg-4"><div class="card-dl static"><h3>Class distribution</h3><div class="chart-box"><canvas id="c-class" role="img" aria-label="c-class chart"></canvas></div></div></div><div class="col-lg-4"><div class="card-dl static"><h3>Split distribution</h3><div class="chart-box"><canvas id="c-split" role="img" aria-label="c-split chart"></canvas></div></div></div><div class="col-lg-4"><div class="card-dl static"><h3>Rejected files by reason</h3><div class="chart-box"><canvas id="c-rej" role="img" aria-label="c-rej chart"></canvas></div></div></div></div>
+<div id="deep" class="mt-3"></div><h2 class="mt-4" style="font-size:1.5rem">Verification checks</h2><div id="checks"></div><div id="how"></div>
+<h2 class="mt-4" style="font-size:1.5rem">Imports recorded</h2><div id="imports"></div>
+<h2 class="mt-4" style="font-size:1.5rem">Candidate public datasets</h2><div class="row g-3" id="known">
+<div class="col-lg-6"><div class="card-dl static"><h3>CIFAKE — Real and AI-Generated Synthetic Images</h3><p class="small">Bird &amp; Lotfi, <i>CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images</i>, IEEE Access, 2024. REAL images from CIFAR-10; FAKE images generated with Stable Diffusion v1.4. 32 × 32 pixels. Published as 100,000 training and 20,000 test images, balanced (counts as published by the authors — DeepLens reports only what is on <i>your</i> disk).</p><p class="small mb-1"><b>Download:</b> kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images (Kaggle account required).</p><p class="small mb-1"><b>Licence:</b> read the licence on the dataset page before use; DeepLens does not redistribute it.</p><p class="small mb-0"><b>Limits:</b> tiny images, a single generator, CIFAR-style content.</p></div></div>
+<div class="col-lg-6"><div class="card-dl static"><h3>How to import any real/fake dataset</h3><p class="small">Any folder pair of authentic and AI-generated images works.</p><pre class="code" style="font-size:.8rem">python scripts/import_dataset.py --source "C:\path\to\dataset" --name MyDataset
+python scripts/prepare_dataset.py</pre><p class="small mb-0">Other research datasets (e.g. GenImage, ArtiFact) are larger and have their own access terms; evaluate their licences and limits before use.</p></div></div></div>
+<h2 class="mt-4" style="font-size:1.5rem">Folder layout</h2><pre class="code">data/raw/REAL/        authentic images  (sub-folders or "name (n)" prefixes = source groups)
+data/raw/FAKE/        AI-generated images
+data/processed/       manifest.csv, rejected.csv, dataset_stats.json
+data/splits.csv       path, label, group, split (train / val / test), sha1
+data/README.md        dataset documentation</pre></div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><div class="notice warn" style="margin:1rem">DeepLens needs JavaScript for navigation, charts and the detector.</div></noscript>
+<script src="/vendor/bootstrap.bundle.min.js"></script><script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/charts.js"></script>
+<script src="/js/dataset.js"></script>
+<script src="/js/background.js"></script><script src="/js/ui3d.js"></script>
+</body>
+</html>

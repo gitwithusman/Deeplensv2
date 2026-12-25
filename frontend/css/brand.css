@@ -1,0 +1,64 @@
+/* DeepLens brand + typography system. Fonts are self-hosted (Inter for text, Manrope for headings): no external requests. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format("woff2-variations")}
+:root{--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-head:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);--t-fast:.16s;--t-med:.32s;--t-slow:.6s}
+html{font-family:var(--font);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-feature-settings:"kern","liga","cv11","ss01";font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.65;font-optical-sizing:auto}
+button,input,select,textarea{font:inherit;font-synthesis:none}
+svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+h1,h2,h3,h4,h5,.display{font-family:var(--font-head);letter-spacing:-.028em;line-height:1.12;font-weight:800}
+h1{font-size:clamp(2.3rem,4.8vw,3.9rem);letter-spacing:-.04em}h2{font-size:clamp(1.65rem,3vw,2.4rem);font-weight:800}h3{font-size:1.18rem;font-weight:700;letter-spacing:-.018em}h4{font-size:1.02rem;font-weight:700}
+.eyebrow,.badge-dl,.dl-nav .nav-link,.btn-dl,.btn-ghost{font-family:var(--font)}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+p{font-size:1rem}small,.small{font-size:.875rem}
+/* logo */
+.dl-brand{display:inline-flex;align-items:center;gap:.62rem;color:var(--text);font-family:var(--font-head);font-weight:800;font-size:1.32rem;letter-spacing:-.045em;text-decoration:none!important;white-space:nowrap}
+.dl-brand:hover{color:var(--text)}.dl-brand .wm{font-weight:750;color:#14213D;line-height:1;letter-spacing:-.055em}.dl-brand .wm b{font-weight:850;background:linear-gradient(120deg,#3158F0 0%,#536DFF 58%,#273FAE 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dl-mark{width:38px;height:38px;flex:0 0 38px;display:block;object-fit:contain;overflow:visible;filter:drop-shadow(0 3px 7px rgba(37,72,190,.14))}
+.dl-mark.static{animation:none!important}
+.dl-nav .dl-brand{min-height:44px}.dl-nav .dl-mark{width:38px;height:38px}
+
+
+/* page transition overlay (logo) */
+.dl-trans{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease-io),visibility 0s .2s}
+.dl-trans.on{opacity:1;visibility:visible;transition:opacity .2s var(--ease-io),visibility 0s}
+.dl-trans.instant{transition:none}
+.dl-trans .tr-inner{display:grid;justify-items:center;gap:.9rem;transform:scale(.94);transition:transform .35s var(--ease)}.dl-trans.on .tr-inner{transform:none}
+.dl-trans .dl-mark{width:76px;height:76px;flex-basis:76px;filter:drop-shadow(0 10px 24px rgba(37,72,190,.20))}
+.dl-trans .tr-word{font-family:var(--font-head);font-weight:800;font-size:1.25rem;letter-spacing:-.045em;color:#14213D}.dl-trans .tr-word span{background:linear-gradient(120deg,#3158F0,#273FAE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dl-trans .tr-bar{width:96px;height:3px;border-radius:3px;background:#e8ecf7;overflow:hidden}.dl-trans .tr-bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,#2f6bff,#8b5cf6);animation:tr-slide .9s var(--ease-io) infinite}
+@keyframes tr-slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.dl-mark *,.dl-trans .tr-bar i{animation:none!important}.dl-trans{transition:none!important}}
+/* homepage typography motion + tech cards */
+.split-words>span,.split-words em>span{display:inline-block;opacity:0;transform:translateY(.5em);animation:wIn .7s var(--ease) forwards}
+.split-words>span:nth-child(1){animation-delay:.05s}.split-words>span:nth-child(2){animation-delay:.11s}.split-words>span:nth-child(3){animation-delay:.17s}.split-words>span:nth-child(4){animation-delay:.23s}.split-words>em>span{animation-delay:.29s}.split-words>span:nth-child(6){animation-delay:.35s}.split-words>span:nth-child(7){animation-delay:.41s}.split-words>span:nth-child(8){animation-delay:.47s}
+@keyframes wIn{to{opacity:1;transform:none}}
+.hero3d h1.split-words{font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.08}
+.card-dl.tech{display:flex;flex-direction:column;gap:.15rem}.tech .mono{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:.9rem;color:#fff;background:var(--grad);box-shadow:0 8px 18px rgba(53,72,232,.24);margin-bottom:.5rem}
+.num{font-family:var(--font-head);font-weight:800;font-size:.85rem;letter-spacing:.1em;color:var(--cyan);margin-bottom:.35rem}
+@media(prefers-reduced-motion:reduce){.split-words>span,.split-words em>span{animation:none;opacity:1;transform:none}}
+/* motion system: one set of durations/easings, applied consistently */
+html{scroll-behavior:smooth}
+main{animation:pageIn .5s var(--ease) both}@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn-dl,.btn-ghost{transition:transform var(--t-fast) var(--ease),box-shadow var(--t-med) var(--ease),background var(--t-med),border-color var(--t-med),color var(--t-med)}
+.btn-dl:active,.btn-ghost:active{transform:translateY(0) scale(.975)}
+.reveal{transition-timing-function:var(--ease)}
+.row>.reveal:nth-child(2){transition-delay:.06s}.row>.reveal:nth-child(3){transition-delay:.12s}.row>.reveal:nth-child(4){transition-delay:.18s}.row>.reveal:nth-child(n+5){transition-delay:.22s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main{animation:none}.btn-dl:active,.btn-ghost:active{transform:none}.reveal{transition:none!important}}
+/* third outcome: UNCERTAIN (amber) - never forced into REAL or FAKE */
+:root{--unc:#b45309}
+.result.uncertain{border-left-color:#f59e0b}.result.uncertain .big{color:var(--unc)}
+.verdict.uncertain .badge3d{background:linear-gradient(135deg,#fbbf24,#b45309)}
+.dx-verdict.UNCERTAIN .b{background:linear-gradient(135deg,#fbbf24,#b45309)}
+.tag.UNCERTAIN{background:#fef3c7;color:#92400e}
+.dx-stat.unc:before{background:#f59e0b}
+.scope-note{font-size:.84rem;color:var(--muted)}
+
+/* Brand lockup in the dashboard's dedicated navigation rail. */
+.dx-side-brand{display:flex;align-items:center;gap:.62rem;padding:.2rem .45rem 1rem;margin-bottom:.65rem;border-bottom:1px solid var(--line);text-decoration:none!important}
+.dx-side-brand .dl-mark{width:34px;height:34px;flex-basis:34px}
+.dx-side-brand .wm{font-family:var(--font-head);font-size:1.13rem;font-weight:800;letter-spacing:-.05em;color:#14213D}
+.dx-side-brand .wm b{background:linear-gradient(120deg,#3158F0,#273FAE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#site-footer .dl-mark{width:36px;height:36px;flex-basis:36px}
+@media(max-width:575.98px){.dl-brand{font-size:1.2rem;gap:.5rem}.dl-mark{width:35px;height:35px;flex-basis:35px}}
