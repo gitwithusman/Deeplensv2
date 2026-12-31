@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Detector · DeepLens</title>
+<meta name="description" content="Upload an image for AI-generated image detection"><meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/assets/logos/logo.svg">
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/animations.css"><link rel="stylesheet" href="/css/responsive.css"><link rel="stylesheet" href="/css/theme-light.css"><link rel="stylesheet" href="/css/3d.css"><link rel="stylesheet" href="/css/brand.css"><script src="/js/transition.js"></script>
+</head>
+<body data-page="detector">
+<header id="site-header"></header>
+<main id="main">
+<div class="container-xl"><div class="page-head"><span class="eyebrow">Image Detector</span><h1>Detect an AI-generated image</h1><p>Upload a JPG, JPEG or PNG. The trained PyTorch model returns REAL and FAKE probabilities and a Grad-CAM explanation.</p></div></div>
+<div class="container-xl pb-4"><div id="model-warn"></div><div id="err"></div><div class="row g-4"><div class="col-lg-7">
+<div class="dropzone" id="dz" tabindex="0" role="button" aria-label="Choose or drop an image"><input type="file" id="file-input" accept=".jpg,.jpeg,.png,image/jpeg,image/png" tabindex="-1" aria-label="Image file"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div><b>Drag and drop an image here</b><small>or click to browse · JPG, JPEG, PNG · up to 10 MB</small></div>
+<div id="work" class="d-none mt-3"><div class="row g-3"><div class="col-md-6"><div class="preview-box" id="preview"></div></div><div class="col-md-6"><div class="meta-grid" id="info"></div><button class="btn-dl mt-3 w-100" id="analyze" disabled>Analyse image</button></div></div></div></div>
+<div class="col-lg-5"><div class="card-dl static"><h3 style="margin-top:0">Deployed model</h3><div class="meta-grid" id="model-card"><div><b>Loading</b><span>…</span></div></div><hr style="border-color:var(--line)"><h4>Analysis progress</h4><div id="stages-box" class="d-none mb-2"><div class="progress-dl"><div id="bar"></div></div></div><ul class="stages" id="stages"><li>Upload and validate the image</li><li>Decode and preprocess (resize, normalise, tensor)</li><li>PyTorch model inference (softmax)</li><li>Grad-CAM explanation</li><li>Prepare the downloadable report</li></ul>
+<p class="muted small mb-0 mt-3">Upload progress is measured; server steps complete when the backend answers. The uploaded file is processed in memory and not saved; a report keeps only a small preview (max 320 px) for its PDF, for 30 days by default.</p></div></div></div>
+<div id="result" class="mt-4"></div><div class="notice warn"><b>Predictions are estimates.</b> A model can be wrong, and its confidence is not a verified probability of authenticity. Do not use a result as proof of how an image was made.</div><p class="muted small">Experimental: <a href="/video-scanner">apply the model to video frames</a>.</p></div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><div class="notice warn" style="margin:1rem">DeepLens needs JavaScript for navigation, charts and the detector.</div></noscript>
+<script src="/vendor/bootstrap.bundle.min.js"></script><script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/charts.js"></script>
+<script src="/js/detector.js"></script>
+<script src="/js/background.js"></script><script src="/js/ui3d.js"></script>
+</body>
+</html>

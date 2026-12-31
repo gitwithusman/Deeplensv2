@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Illustration of a studio microphone"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset="1" stop-color="#3e7be0"/></linearGradient></defs>
+<circle cx="160" cy="160" r="140" fill="#111a2e" stroke="rgba(255,255,255,.12)"/><circle cx="160" cy="160" r="104" fill="none" stroke="rgba(94,208,230,.25)" stroke-dasharray="4 8"/>
+<rect x="120" y="58" width="80" height="128" rx="40" fill="url(#m)" opacity=".92"/><g stroke="#0a0f1c" stroke-width="3" opacity=".45"><path d="M120 92h80M120 114h80M120 136h80M120 158h80"/></g>
+<path d="M96 150v14a64 64 0 0 0 128 0v-14" fill="none" stroke="#c6cfde" stroke-width="9" stroke-linecap="round"/><path d="M160 228v38M124 270h72" stroke="#c6cfde" stroke-width="9" stroke-linecap="round"/></svg>

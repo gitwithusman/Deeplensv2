@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · DeepLens</title>
+<meta name="description" content="DeepLens analytics dashboard"><meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/assets/logos/logo.svg">
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/animations.css"><link rel="stylesheet" href="/css/responsive.css"><link rel="stylesheet" href="/css/theme-light.css"><link rel="stylesheet" href="/css/3d.css"><link rel="stylesheet" href="/css/brand.css"><link rel="stylesheet" href="/css/dash3d.css"><script src="/js/transition.js"></script><link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body data-page="dashboard">
+<header id="site-header"></header>
+<main id="main"><div class="dx" id="dx">
+<div class="dx-scrim" id="dx-scrim"></div>
+<aside class="dx-side" id="dx-side" aria-label="Dashboard navigation"><div class="dx-side-in"><a class="dx-side-brand" href="/" aria-label="DeepLens home"><img class="dl-mark static" src="/assets/logos/logo.svg" alt="" width="34" height="34"><span class="wm">Deep<b>Lens</b></span></a><div class="dx-side-title">Workspace</div><nav class="dx-nav"><a class="dx-link active" href="#overview" data-view="overview"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="lbl">Overview</span></a><a class="dx-link" href="#analyze" data-view="analyze"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span class="lbl">Analyze media</span></a><a class="dx-link" href="#performance" data-view="performance"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></span><span class="lbl">Model performance</span></a><a class="dx-link" href="#experiments" data-view="experiments"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/></svg></span><span class="lbl">Experiments</span></a><a class="dx-link" href="#history" data-view="history"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl">History</span></a></nav><div class="dx-side-foot"><a href="/detector">Full image detector</a><a href="/video-scanner">Video scanner</a><a href="/dataset">Dataset</a></div></div></aside>
+<div class="dx-main">
+<header class="dx-head"><button class="dx-burger" id="dx-burger" type="button" aria-label="Open dashboard menu" aria-controls="dx-side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><span class="eyebrow" id="dx-eyebrow">Overview</span><h1 id="dx-title">Analytics workspace</h1></div><span class="sp"></span><span class="dx-pill" id="dx-model"><i></i>Loading model…</span><a class="btn-dl dx-cta" href="#analyze" data-view="analyze">Analyze media</a></header>
+<div id="dx-alert"></div>
+
+<section class="dx-view is-active" id="v-overview" aria-labelledby="dx-title">
+<div class="dx-cards" id="dx-cards"></div>
+<div class="row g-3 mt-1"><div class="col-lg-4"><div class="dx-card"><h3>Predictions</h3><p class="small muted mb-2">Genuine vs manipulated, from analysis history</p><div class="chart-box"><canvas id="c-pred" role="img" aria-label="Predictions by class"></canvas></div></div></div>
+<div class="col-lg-4"><div class="dx-card"><h3>Prediction confidence</h3><p class="small muted mb-2">How confident the model was (stored analyses)</p><div class="chart-box"><canvas id="c-conf" role="img" aria-label="Confidence distribution"></canvas></div></div></div>
+<div class="col-lg-4"><div class="dx-card"><h3>Dataset split</h3><p class="small muted mb-2">Images per split and class</p><div class="chart-box"><canvas id="c-split" role="img" aria-label="Dataset split"></canvas></div></div></div></div>
+<div class="row g-3 mt-1"><div class="col-lg-7"><div class="dx-card"><h3>Training vs validation loss</h3><p class="small muted mb-2" id="loss-sub">Selected run</p><div class="chart-box tall"><canvas id="c-loss" role="img" aria-label="Loss per epoch"></canvas></div></div></div>
+<div class="col-lg-5"><div class="dx-card" id="dx-modelcard"></div></div></div>
+<div class="dx-card mt-3"><div class="d-flex align-items-center justify-content-between"><h3 class="mb-2">Recent activity</h3><a href="#history" data-view="history" class="small">View all →</a></div><div id="dx-recent"></div></div>
+</section>
+
+<section class="dx-view" id="v-analyze" aria-label="Analyze media" hidden>
+<div class="row g-3"><div class="col-lg-6"><div class="dx-card"><h3>Upload</h3><p class="small muted">JPG, JPEG or PNG up to 10 MB, or MP4 / AVI / MOV up to 100 MB. The scanner runs while the server performs inference.</p>
+<div class="dx-drop" id="dx-drop" tabindex="0" role="button" aria-label="Choose or drop an image or video"><input type="file" id="dx-file" accept=".jpg,.jpeg,.png,.mp4,.avi,.mov,image/jpeg,image/png,video/mp4,video/quicktime,video/x-msvideo" tabindex="-1" aria-label="Media file"><div class="dx-frame" id="dx-frame"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><div class="dx-beam"></div><div class="dx-ph" id="dx-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>Drop media here</b><small>or click to browse</small></div></div></div>
+<div class="dx-up" id="dx-up" hidden><div class="dx-up-top"><span id="dx-up-lbl">Uploading…</span><b id="dx-up-pct">0%</b></div><div class="dx-up-bar"><i id="dx-up-i"></i></div></div>
+<div id="dx-meta" class="small muted mt-2"></div><div class="d-flex gap-2 mt-3 flex-wrap"><button class="btn-dl" id="dx-run" type="button" disabled>Analyze</button><button class="btn-ghost" id="dx-clear" type="button" disabled>Clear</button></div><div id="dx-err" class="mt-2"></div></div></div>
+<div class="col-lg-6"><div class="dx-card" id="dx-result" aria-live="polite"><h3>Result</h3><p class="muted">Results appear here. Predictions are estimates and can be wrong; confidence is not a guarantee of authenticity.</p></div></div></div></section>
+
+<section class="dx-view" id="v-performance" aria-label="Model performance" hidden><div class="dx-cards" id="perf-cards"></div>
+<div class="row g-3 mt-1"><div class="col-lg-6"><div class="dx-card"><h3 id="cm-title">Confusion matrix</h3><div class="dx-cm" id="dx-cm"></div></div></div><div class="col-lg-6"><div class="dx-card"><h3>ROC curve</h3><div class="chart-box tall"><canvas id="c-roc" role="img" aria-label="ROC curve"></canvas></div></div></div></div>
+<div class="row g-3 mt-1"><div class="col-lg-6"><div class="dx-card"><h3>Accuracy per epoch</h3><div class="chart-box"><canvas id="c-acc" role="img" aria-label="Accuracy per epoch"></canvas></div></div></div><div class="col-lg-6"><div class="dx-card"><h3>Metrics: validation vs test</h3><div class="chart-box"><canvas id="c-vt" role="img" aria-label="Validation vs test metrics"></canvas></div></div></div></div>
+<div id="perf-note" class="mt-3"></div></section>
+
+<section class="dx-view" id="v-experiments" aria-label="Experiments" hidden><div class="row g-3"><div class="col-lg-6"><div class="dx-card"><h3>Validation F1 by run</h3><div class="chart-box"><canvas id="c-runs" role="img" aria-label="Validation F1 per run"></canvas></div></div></div><div class="col-lg-6"><div class="dx-card"><h3>Validation loss per run</h3><div class="chart-box"><canvas id="c-runloss" role="img" aria-label="Validation loss per run"></canvas></div></div></div></div>
+<div class="dx-card mt-3"><div class="d-flex justify-content-between align-items-center"><h3 class="mb-2">Runs</h3><a class="small" href="/experiments">Open the experiments page →</a></div><div id="dx-runs"></div></div></section>
+
+<section class="dx-view" id="v-history" aria-label="Analysis history" hidden><div class="dx-card"><div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2"><h3 class="mb-0">Analysis history</h3><div class="dx-filter" id="dx-filter" role="group" aria-label="Filter"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="REAL">Genuine</button><button type="button" data-f="FAKE">Manipulated</button><button type="button" data-f="UNCERTAIN">Uncertain</button></div></div><div id="dx-hist"></div></div></section>
+</div></div></main>
+<footer id="site-footer"></footer>
+<noscript><div class="notice warn" style="margin:1rem">The dashboard needs JavaScript.</div></noscript>
+<script src="/vendor/bootstrap.bundle.min.js"></script><script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/charts.js"></script><script src="/js/background.js"></script><script src="/js/ui3d.js"></script><script src="/js/dashboard.js"></script>
+</body>
+</html>
